@@ -45,16 +45,32 @@ pipeline {
 
     post {
         always {
-            echo "Выполнение конвейера завершено."
+            script {
+                node {
+                    echo "Выполнение конвейера завершено."
+                }
+            }
         }
         success {
-            echo "Сборка №${env.BUILD_NUMBER} прошла успешно!"
+            script {
+                node {
+                    echo "Сборка №${env.BUILD_NUMBER} прошла успешно!"
+                }
+            }
         }
         failure {
-            echo "Ошибка при выполнении сборки №${env.BUILD_NUMBER}!"
+            script {
+                node {
+                    echo "Ошибка при выполнении сборки №${env.BUILD_NUMBER}!"
+                }
+            }
         }
         cleanup {
-            cleanWs()
+            script {
+                node {
+                    cleanWs()
+                }
+            }
         }
     }
 }
